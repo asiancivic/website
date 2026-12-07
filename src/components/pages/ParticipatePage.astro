@@ -1,0 +1,28 @@
+---
+import ProseLayout from '../../layouts/ProseLayout.astro';
+import type { Locale } from '../../i18n/config';
+import { localizePath } from '../../i18n/utils';
+import { t } from '../../i18n/messages';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = t(locale).participate;
+const nav = t(locale).nav;
+---
+<ProseLayout title={copy.title} eyebrow={copy.eyebrow} description={copy.description} locale={locale}>
+  <p>{copy.intro}</p>
+  <h2>{copy.waysTitle}</h2>
+  <ul>
+    {copy.ways.map((way) => <li>{way}</li>)}
+  </ul>
+  <h2>{copy.contactTitle}</h2>
+  <p>{copy.contactBody}</p>
+  <p>
+    {copy.githubLabel}:
+    <a href="https://github.com/asiancivic">github.com/asiancivic</a>
+  </p>
+  <p>
+    <a href={localizePath('/manifesto/', locale)}>{nav.manifesto}</a>
+    ·
+    <a href={localizePath('/principles/', locale)}>{nav.principles}</a>
+  </p>
+</ProseLayout>
