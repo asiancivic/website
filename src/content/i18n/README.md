@@ -4,7 +4,7 @@ Editable Markdown for each locale. The site loads these at build time via `src/i
 
 ```
 i18n/
-  en|zh|ja|ko/
+  en|ja|ko|th|tw|vi|zh/
     site.md          # meta, nav, footer (YAML frontmatter)
     home.md          # homepage + join affirmation (YAML)
     manifesto.md     # YAML meta + ## sections in the body
@@ -12,5 +12,8 @@ i18n/
     philosophy.md    # YAML meta + intro paragraphs in the body
     participate.md   # YAML only
 ```
+
+Locales are listed and shown in two-letter code order: `en`, `ja`, `ko`, `th`, `tw`, `vi`, `zh`.
+`zh` is Simplified Chinese; `tw` is Traditional Chinese (正體中文).
 
 Edit the Markdown files directly. Keep frontmatter keys stable so pages keep working.

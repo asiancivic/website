@@ -1,6 +1,6 @@
 ---
 meta:
-  siteDescription: "Asian Civic — a pan-Asian civic platform for collective voice, equal representation, and democratic participation across Western societies."
+  siteDescription: "Asian Civic — From Presence to Influence. A pan-Asian civic platform for collective voice, equal representation, and democratic participation across Western societies."
 nav:
   home: "Home"
   manifesto: "Manifesto"

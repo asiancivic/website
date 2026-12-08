@@ -1,7 +1,7 @@
 ---
 title: "原则"
 eyebrow: "我们如何运作"
-description: "开放、多元、独立、透明、民主与非排他。"
+description: "Asian Civic 的运作原则——开放、多元、独立、透明、民主与非排他——指导我们如何发表、协作与发展。"
 intro: "Asian Civic 首先是一个思想平台。以下原则指导我们如何发表、协作与发展。"
 ---
 

@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string;
+  /** Accessible name; empty string marks decorative when paired with visible wordmark. */
+  label?: string;
+}
+
+const { class: className = 'h-8 w-8', label = 'Asian Civic' } = Astro.props;
+---
+<img
+  src="/logo.png"
+  alt={label}
+  width="256"
+  height="256"
+  class={className}
+  decoding="async"
+/>

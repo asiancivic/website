@@ -1,7 +1,7 @@
 ---
 title: "参与"
 eyebrow: "加入进来"
-description: "关注、撰稿或协助建设 Asian Civic。"
+description: "如何关注、撰稿、翻译或协助建设 Asian Civic：我们正处于确立原则、发布基础文本并邀请审慎公共讨论的阶段。"
 intro: "我们处于第一阶段：确立原则、发布基础文本，并邀请审慎的公共讨论。"
 waysTitle: "可以怎样贡献"
 ways:

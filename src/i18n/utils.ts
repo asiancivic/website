@@ -32,6 +32,34 @@ export function localizePath(pathname: string, locale: Locale): string {
   return `/${locale}${cleaned}/`;
 }
 
+function matchTagToLocale(tag: string, available: readonly Locale[]): Locale | null {
+  const lower = tag.toLowerCase();
+  const language = lower.split('-')[0];
+
+  // Traditional Chinese (Taiwan / Hong Kong / Macau / Hant) → tw
+  if (
+    available.includes('tw') &&
+    (lower.startsWith('zh-tw') ||
+      lower.startsWith('zh-hk') ||
+      lower.startsWith('zh-mo') ||
+      lower.includes('hant') ||
+      lower === 'tw')
+  ) {
+    return 'tw';
+  }
+
+  // Simplified Chinese / generic zh → zh
+  if (available.includes('zh') && (language === 'zh' || lower.startsWith('zh-'))) {
+    return 'zh';
+  }
+
+  if (isLocale(language) && available.includes(language)) {
+    return language;
+  }
+
+  return null;
+}
+
 export function parseAcceptLanguage(
   header: string | null,
   available: readonly Locale[] = locales,
@@ -54,10 +82,8 @@ export function parseAcceptLanguage(
     .sort((a, b) => b.q - a.q || a.index - b.index);
 
   for (const { tag } of ranked) {
-    if (tag.startsWith('zh') && available.includes('zh')) return 'zh';
-    if (tag.startsWith('ja') && available.includes('ja')) return 'ja';
-    if (tag.startsWith('ko') && available.includes('ko')) return 'ko';
-    if (tag.startsWith('en') && available.includes('en')) return 'en';
+    const matched = matchTagToLocale(tag, available);
+    if (matched) return matched;
   }
   return defaultLocale;
 }

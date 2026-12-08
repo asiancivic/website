@@ -30,6 +30,7 @@ export type Messages = {
     eyebrow: string;
     headline: string;
     lead: string;
+    description: string;
     ctaManifesto: string;
     ctaParticipate: string;
     pillars: Pillar[];

@@ -1,9 +1,31 @@
-const LOCALES = ['en', 'zh', 'ja', 'ko'];
+const LOCALES = ['en', 'ja', 'ko', 'th', 'tw', 'vi', 'zh'];
 const DEFAULT_LOCALE = 'en';
 const COOKIE = 'ac_locale';
 
 function isLocale(value) {
   return LOCALES.includes(value);
+}
+
+function matchTagToLocale(tag) {
+  const lower = tag.toLowerCase();
+  const language = lower.split('-')[0];
+
+  if (
+    lower.startsWith('zh-tw') ||
+    lower.startsWith('zh-hk') ||
+    lower.startsWith('zh-mo') ||
+    lower.includes('hant') ||
+    lower === 'tw'
+  ) {
+    return 'tw';
+  }
+
+  if (language === 'zh' || lower.startsWith('zh-')) {
+    return 'zh';
+  }
+
+  if (isLocale(language)) return language;
+  return null;
 }
 
 function parseAcceptLanguage(header) {
@@ -24,8 +46,8 @@ function parseAcceptLanguage(header) {
     .sort((a, b) => b.q - a.q || a.index - b.index);
 
   for (const { tag } of ranked) {
-    const language = tag.split('-')[0];
-    if (isLocale(language)) return language;
+    const matched = matchTagToLocale(tag);
+    if (matched) return matched;
   }
   return DEFAULT_LOCALE;
 }

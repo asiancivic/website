@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Asian Civic">
+  <!-- Geometric A with smile-shaped crossbar cutout -->
+  <path
+    fill="#1F4E46"
+    fill-rule="evenodd"
+    d="
+      M32 5
+      L56.8 55.5
+      H43.2
+      L39.1 43.8
+      H24.9
+      L20.8 55.5
+      H7.2
+      L32 5
+      Z
+      M25.2 29.8
+      C28.1 35.4 35.9 35.4 38.8 29.8
+      L36.2 28.1
+      C34.3 31.7 29.7 31.7 27.8 28.1
+      Z
+    "
+  />
+  <!-- Gold spark dashes at top-right of the apex -->
+  <path fill="#C9A227" d="M45.2 9.2 L47.8 18.8 L45.6 19.4 L43 9.8 Z" />
+  <path fill="#C9A227" d="M49.4 11.6 L51.2 19.2 L49.4 19.7 L47.6 12.1 Z" />
+  <path fill="#C9A227" d="M53.2 14.4 L54.5 20.2 L53 20.6 L51.7 14.8 Z" />
+</svg>

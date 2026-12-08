@@ -1,7 +1,7 @@
 ---
 title: "创始宣言"
 eyebrow: "我们的声明"
-description: "Asian Civic 创始宣言：从社会存在到公共影响力，从身份到主体性。"
+description: "阅读 Asian Civic 创始宣言——从社会存在到公共影响力，从身份到主体性——一份面向泛亚裔公民发声与民主参与的声明。"
 subtitle: "从社会存在到公共影响力。从身份到主体性。"
 closing:
   - "从社会存在到公共影响力。"

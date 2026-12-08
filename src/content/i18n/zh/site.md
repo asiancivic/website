@@ -1,6 +1,6 @@
 ---
 meta:
-  siteDescription: "Asian Civic——面向西方社会亚裔群体的泛亚裔公民平台，致力于集体发声、平等代表与民主参与。"
+  siteDescription: "Asian Civic——从社会存在到公共影响力。面向西方社会亚裔群体的泛亚裔公民平台，致力于集体发声、平等代表与民主参与。"
 nav:
   home: "首页"
   manifesto: "宣言"

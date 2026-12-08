@@ -1,7 +1,7 @@
 ---
 title: "창립 선언"
 eyebrow: "우리의 선언"
-description: "Asian Civic 창립 선언: 존재에서 영향력으로. 정체성에서 행위주체로."
+description: "Asian Civic 창립 선언을 읽으세요—존재에서 영향력으로, 정체성에서 행위주체로—범아시아 시민의 목소리와 민주적 참여를 위한 선언."
 subtitle: "존재에서 영향력으로. 정체성에서 행위주체로."
 closing:
   - "존재에서 영향력으로."

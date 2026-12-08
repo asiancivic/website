@@ -1,7 +1,7 @@
 ---
 title: "Principles"
 eyebrow: "How we work"
-description: "Openness, pluralism, independence, transparency, democracy, and non-exclusion."
+description: "The operating principles of Asian Civic — openness, pluralism, independence, transparency, democracy, and non-exclusion — that guide how we publish, collaborate, and grow."
 intro: "Asian Civic begins as a platform for ideas. These principles guide how we publish, collaborate, and grow."
 ---
 

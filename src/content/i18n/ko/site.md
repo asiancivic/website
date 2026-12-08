@@ -1,6 +1,6 @@
 ---
 meta:
-  siteDescription: "Asian Civic — 서구 사회의 아시아계를 위한 범아시아 시민 플랫폼. 집단적 목소리, 평등한 대표, 민주적 참여를 지향합니다."
+  siteDescription: "Asian Civic — 존재에서 영향력으로. 서구 사회의 아시아계를 위한 범아시아 시민 플랫폼. 집단적 목소리, 평등한 대표, 민주적 참여를 지향합니다."
 nav:
   home: "홈"
   manifesto: "선언"

@@ -1,7 +1,7 @@
 ---
 title: "Philosophy"
 eyebrow: "Asian Political Agency"
-description: "Why collective civic capacity matters even when individual rights are formally equal."
+description: "Asian Civic's working philosophy: why collective civic capacity still matters for people of Asian heritage even when individual rights are formally equal."
 listTitle: "Five working propositions"
 items:
   - "Individual equality is the foundation; collective capacity must still be built."

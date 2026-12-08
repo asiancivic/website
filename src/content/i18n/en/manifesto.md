@@ -1,7 +1,7 @@
 ---
 title: "Founding Manifesto"
 eyebrow: "Our Declaration"
-description: "The founding declaration of Asian Civic: From Presence to Influence. From Identity to Agency."
+description: "Read the founding manifesto of Asian Civic — From Presence to Influence, From Identity to Agency — a declaration for pan-Asian civic voice and democratic participation."
 subtitle: "From Presence to Influence. From Identity to Agency."
 closing:
   - "From Presence to Influence."

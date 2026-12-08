@@ -1,5 +1,5 @@
 ---
-import { localeCookie, localeLabels, locales, type Locale } from '../i18n/config';
+import { htmlLang, localeCookie, localeLabels, locales, type Locale } from '../i18n/config';
 import { localizePath } from '../i18n/utils';
 
 interface Props {
@@ -20,8 +20,8 @@ const path = Astro.url.pathname;
           'inline-flex min-h-11 items-center px-2 tracking-wide hover:text-ink',
           l === locale ? 'font-semibold text-ink' : '',
         ]}
-        hreflang={l}
-        lang={l}
+        hreflang={htmlLang[l]}
+        lang={htmlLang[l]}
         aria-current={l === locale ? 'page' : undefined}
       >
         {localeLabels[l]}
