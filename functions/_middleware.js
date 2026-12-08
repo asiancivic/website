@@ -1,4 +1,5 @@
-const LOCALES = ['en', 'ja', 'ko', 'th', 'tw', 'vi', 'zh'];
+const LOCALES = ['en', 'ja', 'ko', 'th', 'vi', 'zh-hans', 'zh-hant'];
+const LEGACY_LOCALES = { zh: 'zh-hans', tw: 'zh-hant' };
 const DEFAULT_LOCALE = 'en';
 const COOKIE = 'ac_locale';
 
@@ -6,24 +7,34 @@ function isLocale(value) {
   return LOCALES.includes(value);
 }
 
+function normalizeLocale(value) {
+  if (!value) return null;
+  if (isLocale(value)) return value;
+  return LEGACY_LOCALES[value] ?? null;
+}
+
 function matchTagToLocale(tag) {
   const lower = tag.toLowerCase();
   const language = lower.split('-')[0];
 
+  // Traditional Chinese by script (and common browser region tags).
   if (
+    lower.includes('hant') ||
     lower.startsWith('zh-tw') ||
     lower.startsWith('zh-hk') ||
-    lower.startsWith('zh-mo') ||
-    lower.includes('hant') ||
-    lower === 'tw'
+    lower.startsWith('zh-mo')
   ) {
-    return 'tw';
+    return 'zh-hant';
   }
 
-  if (language === 'zh' || lower.startsWith('zh-')) {
-    return 'zh';
+  // Simplified Chinese by script, or generic zh.
+  if (lower.includes('hans') || language === 'zh' || lower.startsWith('zh-')) {
+    return 'zh-hans';
   }
 
+  // Exact locale codes and simple two-letter tags.
+  // Do not treat bare `tw` as Chinese — that is the ISO 639-1 code for Twi.
+  if (isLocale(lower)) return lower;
   if (isLocale(language)) return language;
   return null;
 }
@@ -58,7 +69,7 @@ function readCookie(header) {
   if (!match) return null;
   try {
     const value = decodeURIComponent(match[1]);
-    return isLocale(value) ? value : null;
+    return normalizeLocale(value);
   } catch {
     return null;
   }

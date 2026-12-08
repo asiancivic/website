@@ -83,6 +83,20 @@
       "Source Han Sans SC", "Noto Sans SC", system-ui, sans-serif;
   }
 
+  :lang(zh-Hant) {
+    --font-display:
+      "Songti TC", "STSongti-TC-Regular", "LiSong Pro", "PMingLiU", "MingLiU", "Noto Serif CJK TC",
+      "Source Han Serif TC", "Noto Serif TC", serif;
+    --font-body:
+      "PingFang TC", "Hiragino Sans CNS", "Hiragino Sans TC", "Microsoft JhengHei UI",
+      "Microsoft JhengHei", "Noto Sans CJK TC", "Source Han Sans TC", "Noto Sans TC", system-ui,
+      sans-serif;
+    --font-ui:
+      "PingFang TC", "Hiragino Sans CNS", "Hiragino Sans TC", "Microsoft JhengHei UI",
+      "Microsoft JhengHei", "Noto Sans CJK TC", "Source Han Sans TC", "Noto Sans TC", system-ui,
+      sans-serif;
+  }
+
   :lang(ja) {
     --font-display:
       "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho, "MS PMincho",
