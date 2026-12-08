@@ -1,0 +1,16 @@
+---
+import ProseLayout from '../../layouts/ProseLayout.astro';
+import type { Locale } from '../../i18n/config';
+import { t } from '../../i18n/messages';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = t(locale).philosophy;
+---
+<ProseLayout title={copy.title} eyebrow={copy.eyebrow} description={copy.description} locale={locale}>
+  {copy.paragraphs.map((p) => <p>{p}</p>)}
+  <h2>{copy.listTitle}</h2>
+  <ol>
+    {copy.items.map((item) => <li><strong class="text-ink">{item}</strong></li>)}
+  </ol>
+  <p class="pt-4">{copy.closing}</p>
+</ProseLayout>

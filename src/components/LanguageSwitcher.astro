@@ -1,0 +1,40 @@
+---
+import { htmlLang, localeCookie, localeLabels, locales, type Locale } from '../i18n/config';
+import { localizePath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const path = Astro.url.pathname;
+---
+<div class="font-ui relative text-base text-ink-soft" data-lang-switcher>
+  <span class="sr-only">{localeLabels[locale]}</span>
+  <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+    {locales.map((l) => (
+      <a
+        href={localizePath(path, l)}
+        data-locale={l}
+        class:list={[
+          'inline-flex min-h-11 items-center px-2 tracking-wide hover:text-ink',
+          l === locale ? 'font-semibold text-ink' : '',
+        ]}
+        hreflang={htmlLang[l]}
+        lang={htmlLang[l]}
+        aria-current={l === locale ? 'page' : undefined}
+      >
+        {localeLabels[l]}
+      </a>
+    ))}
+  </div>
+</div>
+<script define:vars={{ localeCookie }}>
+  document.querySelectorAll('[data-lang-switcher] a[data-locale]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const locale = el.getAttribute('data-locale');
+      if (!locale) return;
+      document.cookie = `${localeCookie}=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    });
+  });
+</script>
