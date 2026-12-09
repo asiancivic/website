@@ -1,0 +1,169 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = '纽约亚裔美国人历史阅读页',
+} = Astro.props;
+const pageTitle = title.includes('Asian American') ? title : `${title} · Asian American Stories`;
+---
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{pageTitle}</title>
+    <style is:global>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        line-height: 1.7;
+        color: #111;
+        background: #fff;
+      }
+      a {
+        color: #111;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      .history-wrap {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 3rem;
+      }
+      .history-top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+      .history-top nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+      }
+      .history-kicker {
+        color: #444;
+        font-size: 0.9rem;
+        margin: 0 0 0.5rem;
+      }
+      .history-wrap h1 {
+        font-size: 1.75rem;
+        line-height: 1.3;
+        font-weight: 700;
+        margin: 0 0 1rem;
+      }
+      .history-prose h2 {
+        font-size: 1.25rem;
+        margin: 1.75rem 0 0.75rem;
+      }
+      .history-prose h3 {
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+      .history-prose p,
+      .history-prose ul,
+      .history-prose ol {
+        margin: 0 0 1rem;
+      }
+      .history-prose ul,
+      .history-prose ol {
+        padding-left: 1.25rem;
+      }
+      .history-prose li {
+        margin: 0.35rem 0;
+      }
+      .history-prose figure {
+        margin: 1.25rem 0;
+      }
+      .history-prose img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      .history-prose figcaption {
+        margin-top: 0.4rem;
+        font-size: 0.85rem;
+        color: #444;
+      }
+      .history-prose hr {
+        border: 0;
+        border-top: 1px solid #ddd;
+        margin: 1.75rem 0;
+      }
+      .history-pager {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: space-between;
+        border-top: 1px solid #ccc;
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        font-size: 0.95rem;
+      }
+      .history-pager a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .history-pager .disabled {
+        color: #888;
+      }
+      .history-toc {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0 0;
+      }
+      .history-toc li {
+        margin: 0;
+        border-top: 1px solid #eee;
+      }
+      .history-toc a {
+        display: block;
+        padding: 0.85rem 0;
+        text-decoration: none;
+      }
+      .history-toc a:hover {
+        text-decoration: underline;
+      }
+      .history-toc .meta {
+        display: block;
+        color: #555;
+        font-size: 0.9rem;
+        margin-top: 0.15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="history-wrap">
+      <header class="history-top">
+        <a href="/history/asianamerican/">Asian American Stories</a>
+        <nav aria-label="站点">
+          <a href="/">Asian Civic</a>
+          <a href="/history/asianamerican/">目录</a>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

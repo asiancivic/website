@@ -1,0 +1,21 @@
+---
+import HistoryPlainLayout from '../../../layouts/HistoryPlainLayout.astro';
+import { historyPages } from './_nav';
+---
+<HistoryPlainLayout title="Asian American Stories" description="纽约亚裔美国人历史，分页阅读。">
+  <p class="history-kicker">NEW YORK · ASIAN AMERICAN STORIES</p>
+  <h1>在这里，仍是异乡。</h1>
+  <p>一座城市，一段移民史。关于离开、生活，与寻找归属。</p>
+  <p>本站以分页方式阅读，不使用滚动长页或互动模块。</p>
+
+  <ol class="history-toc">
+    {historyPages.map((page, i) => (
+      <li>
+        <a href={page.href}>
+          <strong>{i + 1}. {page.eyebrow}</strong>
+          <span class="meta">{page.title}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</HistoryPlainLayout>

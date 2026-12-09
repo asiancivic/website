@@ -17,7 +17,7 @@ npm run dev
 
 ## History exhibit
 
-Asian American Stories lives at [`/history/asianamerican/`](./public/history/asianamerican/). Feature notes and the draft messages Worker are under [`history/asianamerican/`](./history/asianamerican/).
+Asian American Stories is a plain paginated reader at [`/history/asianamerican/`](./src/pages/history/asianamerican/). Notes live under [`history/asianamerican/`](./history/asianamerican/).
 
 ## Identity
 

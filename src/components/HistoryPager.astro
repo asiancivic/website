@@ -1,0 +1,24 @@
+---
+import type { HistoryPage } from '../pages/history/asianamerican/_nav';
+
+interface Props {
+  prev: HistoryPage | null;
+  next: HistoryPage | null;
+  pageLabel?: string;
+}
+
+const { prev, next, pageLabel } = Astro.props;
+---
+<nav class="history-pager" aria-label="分页">
+  {prev ? (
+    <a href={prev.href}>← {prev.eyebrow}</a>
+  ) : (
+    <span class="disabled">← 上一页</span>
+  )}
+  {pageLabel && <span>{pageLabel}</span>}
+  {next ? (
+    <a href={next.href}>{next.eyebrow} →</a>
+  ) : (
+    <a href="/history/asianamerican/">返回目录 →</a>
+  )}
+</nav>

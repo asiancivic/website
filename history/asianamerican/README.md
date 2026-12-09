@@ -1,31 +1,23 @@
 # Asian American Stories · `/history/asianamerican`
 
-Narrative site about Asian American history centered on New York, merged into the Asian Civic website as a self-contained static experience.
+Paginated reading pages about Asian American history centered on New York.
 
 ## Public URL
 
-After deploy: `https://asiancivic.org/history/asianamerican/`
+`https://asiancivic.org/history/asianamerican/`
 
-Source of the live page and assets: `public/history/asianamerican/`.
+## Layout
 
-## What’s in this folder
+- Plain system fonts, black text on white
+- One section per page with previous / next links
+- No interactive map, labs, forms, or message board
+
+## Source layout
 
 | Path | Purpose |
 | --- | --- |
-| `features/` | Key feature notes extracted from the current site |
-| `HANDOVER.md` | Handover / known limits from the original project pack |
-| `worker/` | Draft Cloudflare Worker + D1 migration for the shared message board |
-
-## Stack notes
-
-- The page is a large single-file HTML experience with embedded CSS/JS and local assets.
-- Chapter navigation, map, labs, memorial, and mutual-aid UI ship with the static page.
-- Shared public messages need a Cloudflare Pages Function + D1 binding (see `worker/` and `functions/api/messages.js`). That path is still a draft: pending moderation, no admin UI yet.
-
-## Local check
-
-```bash
-npm run build
-# then open dist/history/asianamerican/index.html via preview, or:
-npx astro preview
-```
+| `src/pages/history/asianamerican/` | Astro routes and pagination |
+| `src/content/history-asianamerican/` | Chapter markdown bodies |
+| `public/history/asianamerican/assets/` | Still images used in chapters |
+| `features/` | Short notes on what each reading section covers |
+| `HANDOVER.md` | Limits and provenance notes from the original pack |

@@ -1,0 +1,41 @@
+---
+import HistoryPlainLayout from '../../../layouts/HistoryPlainLayout.astro';
+import HistoryPager from '../../../components/HistoryPager.astro';
+import { getHistoryNeighbors, historyPages } from './_nav';
+
+export function getStaticPaths() {
+  return historyPages.map((page) => ({
+    params: { slug: page.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+if (!slug) {
+  throw new Error('Missing history page slug');
+}
+
+const { prev, next, current, index } = getHistoryNeighbors(slug);
+if (!current) {
+  throw new Error(`Unknown history page: ${slug}`);
+}
+
+const modules = import.meta.glob<{ Content: any }>(
+  '../../../content/history-asianamerican/*.md',
+  { eager: true },
+);
+const key = `../../../content/history-asianamerican/${slug}.md`;
+const mod = modules[key];
+if (!mod) {
+  throw new Error(`Missing markdown for ${slug}`);
+}
+const { Content } = mod;
+const pageLabel = `${index + 1} / ${historyPages.length}`;
+---
+<HistoryPlainLayout title={current.title} description={current.description}>
+  <p class="history-kicker">{current.eyebrow}</p>
+  <h1>{current.title}</h1>
+  <div class="history-prose">
+    <Content />
+  </div>
+  <HistoryPager prev={prev} next={next} pageLabel={pageLabel} />
+</HistoryPlainLayout>
