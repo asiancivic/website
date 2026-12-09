@@ -121,4 +121,33 @@
       "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Source Han Sans KR", "Noto Sans KR",
       system-ui, sans-serif;
   }
+
+  :lang(bo) {
+    --font-display:
+      "Noto Serif Tibetan", Kailasa, "Microsoft Himalaya", "Noto Sans Tibetan", serif;
+    --font-body:
+      "Noto Serif Tibetan", Kailasa, "Microsoft Himalaya", "Noto Sans Tibetan", sans-serif;
+    --font-ui:
+      "Noto Sans Tibetan", Kailasa, "Microsoft Himalaya", "Noto Serif Tibetan", sans-serif;
+  }
+
+  :lang(sa) {
+    --font-display:
+      "Noto Serif Devanagari", "Devanagari Sangam MN", "Kohinoor Devanagari", Mangal, serif;
+    --font-body:
+      "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", Mangal, sans-serif;
+    --font-ui:
+      "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", Mangal, sans-serif;
+  }
+}
+
+/*
+  Letter-spacing splits Tibetan stacks and Devanagari matras.
+  Unlayered so it wins over Tailwind tracking utilities.
+  The Latin wordmark sets lang="en" and keeps its tracking.
+*/
+:is(:lang(bo), :lang(sa)) {
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+  line-height: 1.7;
 }
