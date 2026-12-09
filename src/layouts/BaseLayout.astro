@@ -6,11 +6,13 @@ import TextSizeToggle from '../components/TextSizeToggle.astro';
 import { htmlLang, type Locale } from '../i18n/config';
 import { localizePath } from '../i18n/utils';
 import { t } from '../i18n/messages';
+import { historySectionHref } from '../i18n/history';
 
 interface Props {
   title: string;
   description?: string;
   locale?: Locale;
+  languageLocales?: readonly Locale[];
 }
 
 const locale = Astro.props.locale ?? 'en';
@@ -18,9 +20,11 @@ const copy = t(locale);
 const {
   title,
   description = copy.meta.siteDescription,
+  languageLocales,
 } = Astro.props;
 const pageTitle = title.includes('Asian Civic') ? title : `${title} · Asian Civic`;
 const homeHref = localizePath('/', locale);
+const historyNavHref = historySectionHref(locale);
 const fraunces = 'family=Fraunces:opsz,wght@9..144,500;9..144,650';
 const fontHref =
   locale === 'en'
@@ -88,7 +92,11 @@ const labelFontHref = `https://fonts.googleapis.com/css2?${labelFonts}&text=${en
           </a>
           <div class="flex max-w-full flex-wrap items-center justify-end gap-x-2 gap-y-1 sm:gap-x-3">
             <TextSizeToggle enlargeLabel={copy.nav.enlargeText} />
-            <LanguageSwitcher locale={locale} label={copy.nav.language} />
+            <LanguageSwitcher
+              locale={locale}
+              label={copy.nav.language}
+              availableLocales={languageLocales}
+            />
           </div>
         </div>
         <nav class="font-ui flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-ink-soft sm:gap-x-5">
@@ -97,6 +105,7 @@ const labelFontHref = `https://fonts.googleapis.com/css2?${labelFonts}&text=${en
           <a class="min-h-11 inline-flex items-center hover:text-ink" href={localizePath('/principles/', locale)}>{copy.nav.principles}</a>
           <a class="min-h-11 inline-flex items-center hover:text-ink" href={localizePath('/philosophy/', locale)}>{copy.nav.philosophy}</a>
           <a class="min-h-11 inline-flex items-center hover:text-ink" href={localizePath('/participate/', locale)}>{copy.nav.participate}</a>
+          <a class="min-h-11 inline-flex items-center hover:text-ink" href={historyNavHref}>{copy.nav.history}</a>
         </nav>
       </div>
     </header>
@@ -114,7 +123,12 @@ const labelFontHref = `https://fonts.googleapis.com/css2?${labelFonts}&text=${en
             <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href="mailto:hello@asiancivic.org">hello@asiancivic.org</a>
           </p>
         </div>
-        <LanguageSwitcher locale={locale} label={copy.nav.language} placement="above" />
+        <LanguageSwitcher
+          locale={locale}
+          label={copy.nav.language}
+          placement="above"
+          availableLocales={languageLocales}
+        />
       </div>
     </footer>
   </body>

@@ -24,5 +24,9 @@ pnpm-debug.log*
 .idea/
 
 # Locally used scripts
-scripts/
+/scripts/
+
+# Wrangler
+.wrangler/
+.dev.vars
 

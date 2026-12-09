@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/config';
+import {
+  historyExhibits,
+  historyLocales,
+  historyUi,
+  resolveHistoryLocale,
+} from '../../i18n/history';
+import { localizePath } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const historyLocale = resolveHistoryLocale(locale);
+const ui = historyUi(historyLocale);
+const exhibits = historyExhibits(historyLocale);
+---
+<BaseLayout
+  title={ui.section}
+  description={ui.hubLead}
+  locale={historyLocale}
+  languageLocales={historyLocales}
+>
+  <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <p class="font-ui mb-3 text-sm font-semibold tracking-[0.24em] text-accent uppercase">
+      {ui.section}
+    </p>
+    <h1 class="font-display text-3xl leading-snug text-ink sm:text-5xl">
+      {ui.section}
+    </h1>
+    <p class="mt-6 text-lg leading-relaxed text-ink-soft sm:text-xl">
+      {ui.hubLead}
+    </p>
+    <p class="font-ui mt-6 text-base">
+      <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={localizePath('/', historyLocale)}>
+        {ui.backHome}
+      </a>
+    </p>
+
+    <ul class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+      {exhibits.map((exhibit) => (
+        <li>
+          <a
+            href={localizePath(exhibit.path, historyLocale)}
+            class="block py-5 transition hover:bg-paper-deep/40 sm:py-6"
+          >
+            <span lang="en" class="font-display block text-2xl leading-snug text-ink sm:text-3xl">
+              {exhibit.title}
+            </span>
+            <span class="mt-2 block text-base leading-relaxed text-ink-soft sm:text-lg">
+              {exhibit.description}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

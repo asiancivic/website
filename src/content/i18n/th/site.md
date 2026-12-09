@@ -6,6 +6,7 @@ nav:
   manifesto: "แถลงการณ์"
   principles: "หลักการ"
   philosophy: "แนวคิด"
+  history: "ประวัติศาสตร์"
   participate: "มีส่วนร่วม"
   skip: "ข้ามไปยังเนื้อหา"
   language: "ภาษา"

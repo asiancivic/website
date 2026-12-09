@@ -6,6 +6,7 @@ nav:
   manifesto: "Manifesto"
   principles: "Principles"
   philosophy: "Philosophy"
+  history: "History"
   participate: "Participate"
   skip: "Skip to content"
   language: "Language"

@@ -6,6 +6,7 @@ nav:
   manifesto: "Tuyên ngôn"
   principles: "Nguyên tắc"
   philosophy: "Tư tưởng"
+  history: "Lịch sử"
   participate: "Tham gia"
   skip: "Chuyển đến nội dung"
   language: "Ngôn ngữ"

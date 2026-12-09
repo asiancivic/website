@@ -6,6 +6,7 @@ nav:
   manifesto: "宣言"
   principles: "原则"
   philosophy: "思想"
+  history: "历史"
   participate: "参与"
   skip: "跳到正文"
   language: "语言"

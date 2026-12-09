@@ -1,0 +1,11 @@
+---
+import HistoryArticlePage from '../../../../components/pages/HistoryArticlePage.astro';
+import { historySlugs, type HistorySlug } from '../../../../i18n/history';
+
+export function getStaticPaths() {
+  return historySlugs.map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug as HistorySlug;
+---
+<HistoryArticlePage locale="zh-hant" slug={slug} />
