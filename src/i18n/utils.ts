@@ -58,7 +58,7 @@ function matchTagToLocale(tag: string, available: readonly Locale[]): Locale | n
     return 'zh-hans';
   }
 
-  // Exact locale codes (e.g. zh-hans) and simple two-letter tags (en/ja/ko/th/vi).
+  // Exact locale codes (e.g. zh-hans) and simple two-letter tags (en/ja/ko/th/vi/bo/sa).
   // Do not treat bare `tw` as Chinese — that is the ISO 639-1 code for Twi.
   if (isLocale(lower) && available.includes(lower)) {
     return lower;
