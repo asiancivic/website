@@ -6,6 +6,7 @@ import {
   getHistoryNeighbors,
   historyHref,
   historyLocales,
+  historySectionHref,
   historyUi,
   resolveHistoryLocale,
   type HistorySlug,
@@ -73,6 +74,10 @@ const indexHref = historyHref('', historyLocale);
     <p class="font-ui mt-10 text-base text-mist">
       <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={historyHref('', historyLocale)}>
         {ui.contents}
+      </a>
+      {' · '}
+      <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={historySectionHref(historyLocale)}>
+        {ui.backHistory}
       </a>
       {' · '}
       <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={localizePath('/', historyLocale)}>

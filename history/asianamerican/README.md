@@ -4,7 +4,9 @@ Paginated History exhibit on the Asian Civic site.
 
 ## URLs
 
-| Locale | Path |
+History hub (nav target): `/history/`
+
+| Locale | Exhibit path |
 | --- | --- |
 | English | `/history/asianamerican/` |
 | 简体中文 | `/zh-hans/history/asianamerican/` |
@@ -12,7 +14,6 @@ Paginated History exhibit on the Asian Civic site.
 
 ## Layout
 
-- Uses the main site layout, fonts, and colors
-- Section label **History** with exhibit name **Asian American**
-- Full-height Prev / Next controls on page sides (stacked buttons on small screens)
+- Site nav **History** opens `/history/`, which lists exhibits (Asian American first; more can be added)
+- Exhibit pages use the main site look, with **Asian American** labeling and side Prev / Next controls
 - Content bodies: `src/content/history-asianamerican/{en,zh-hans,zh-hant}/`

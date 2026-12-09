@@ -6,7 +6,7 @@ import TextSizeToggle from '../components/TextSizeToggle.astro';
 import { htmlLang, type Locale } from '../i18n/config';
 import { localizePath } from '../i18n/utils';
 import { t } from '../i18n/messages';
-import { historyHref } from '../i18n/history';
+import { historySectionHref } from '../i18n/history';
 
 interface Props {
   title: string;
@@ -24,7 +24,7 @@ const {
 } = Astro.props;
 const pageTitle = title.includes('Asian Civic') ? title : `${title} · Asian Civic`;
 const homeHref = localizePath('/', locale);
-const historyNavHref = historyHref('', locale);
+const historyNavHref = historySectionHref(locale);
 const fraunces = 'family=Fraunces:opsz,wght@9..144,500;9..144,650';
 const fontHref =
   locale === 'en'

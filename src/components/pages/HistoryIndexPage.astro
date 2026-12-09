@@ -5,6 +5,7 @@ import {
   historyHref,
   historyLocales,
   historyPages,
+  historySectionHref,
   historyUi,
   resolveHistoryLocale,
 } from '../../i18n/history';
@@ -42,6 +43,10 @@ const pages = historyPages(historyLocale);
       {ui.indexNote}
     </p>
     <p class="font-ui mt-6 text-base">
+      <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={historySectionHref(historyLocale)}>
+        {ui.backHistory}
+      </a>
+      {' · '}
       <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={localizePath('/', historyLocale)}>
         {ui.backHome}
       </a>

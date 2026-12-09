@@ -30,14 +30,23 @@ export type HistorySlug = (typeof historySlugs)[number];
 type HistoryUi = {
   section: string;
   exhibit: string;
+  hubLead: string;
   indexTitle: string;
   indexLead: string;
   indexNote: string;
   backHome: string;
+  backHistory: string;
   contents: string;
   prev: string;
   next: string;
   pageOf: (current: number, total: number) => string;
+};
+
+export type HistoryExhibit = {
+  id: string;
+  title: string;
+  description: string;
+  path: string;
 };
 
 type HistoryPageMeta = {
@@ -51,10 +60,12 @@ const uiByLocale: Record<HistoryLocale, HistoryUi> = {
   en: {
     section: 'History',
     exhibit: 'Asian American',
+    hubLead: 'Collected histories. More exhibits may be added over time.',
     indexTitle: 'Still a stranger here.',
     indexLead: 'A city, and a history of migration — leaving, living, and looking for belonging.',
     indexNote: 'Read one section at a time. Use Prev and Next to move between pages.',
     backHome: 'Asian Civic home',
+    backHistory: 'All history',
     contents: 'Contents',
     prev: 'Prev',
     next: 'Next',
@@ -63,10 +74,12 @@ const uiByLocale: Record<HistoryLocale, HistoryUi> = {
   'zh-hans': {
     section: '历史',
     exhibit: 'Asian American',
+    hubLead: '历史专题列表。之后还会继续增加其他条目。',
     indexTitle: '在这里，仍是异乡。',
     indexLead: '一座城市，一段移民史。关于离开、生活，与寻找归属。',
     indexNote: '分页阅读。使用「上一页」「下一页」翻页。',
     backHome: 'Asian Civic 首页',
+    backHistory: '全部历史',
     contents: '目录',
     prev: '上一页',
     next: '下一页',
@@ -75,15 +88,44 @@ const uiByLocale: Record<HistoryLocale, HistoryUi> = {
   'zh-hant': {
     section: '歷史',
     exhibit: 'Asian American',
+    hubLead: '歷史專題列表。之後還會繼續增加其他條目。',
     indexTitle: '在這裡，仍是異鄉。',
     indexLead: '一座城市，一段移民史。關於離開、生活，與尋找歸屬。',
     indexNote: '分頁閱讀。使用「上一頁」「下一頁」翻頁。',
     backHome: 'Asian Civic 首頁',
+    backHistory: '全部歷史',
     contents: '目錄',
     prev: '上一頁',
     next: '下一頁',
     pageOf: (current, total) => `${current} / ${total}`,
   },
+};
+
+const exhibitsByLocale: Record<HistoryLocale, HistoryExhibit[]> = {
+  en: [
+    {
+      id: 'asianamerican',
+      title: 'Asian American',
+      description: 'New York Asian American stories — migration, exclusion, work, and belonging.',
+      path: '/history/asianamerican/',
+    },
+  ],
+  'zh-hans': [
+    {
+      id: 'asianamerican',
+      title: 'Asian American',
+      description: '纽约亚裔美国人故事——迁移、排斥、工作与归属。',
+      path: '/history/asianamerican/',
+    },
+  ],
+  'zh-hant': [
+    {
+      id: 'asianamerican',
+      title: 'Asian American',
+      description: '紐約亞裔美國人故事——遷移、排斥、工作與歸屬。',
+      path: '/history/asianamerican/',
+    },
+  ],
 };
 
 const pagesByLocale: Record<HistoryLocale, HistoryPageMeta[]> = {
@@ -281,6 +323,14 @@ export function historyUi(locale: Locale): HistoryUi {
 
 export function historyPages(locale: Locale): HistoryPageMeta[] {
   return pagesByLocale[resolveHistoryLocale(locale)];
+}
+
+export function historyExhibits(locale: Locale): HistoryExhibit[] {
+  return exhibitsByLocale[resolveHistoryLocale(locale)];
+}
+
+export function historySectionHref(locale: Locale): string {
+  return localizePath('/history/', resolveHistoryLocale(locale));
 }
 
 export function historyHref(slug: HistorySlug | '', locale: Locale): string {

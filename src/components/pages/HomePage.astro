@@ -4,19 +4,16 @@ import Logo from '../Logo.astro';
 import type { Locale } from '../../i18n/config';
 import { localizePath } from '../../i18n/utils';
 import { t } from '../../i18n/messages';
-import { historyHref, historyUi } from '../../i18n/history';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = t(locale).home;
-const nav = t(locale).nav;
-const history = historyUi(locale);
 const titleTagline = copy.headline.replace(/[。.]$/, '');
 ---
 <BaseLayout title={`Asian Civic · ${titleTagline}`} description={copy.description} locale={locale}>
   <section class="relative overflow-hidden">
-    <div class="mx-auto grid max-w-5xl items-start gap-10 px-4 pt-2 pb-6 sm:gap-12 sm:px-6 sm:pt-3 sm:pb-8 lg:grid-cols-3 lg:gap-12">
-      <div class="lg:col-span-1">
+    <div class="mx-auto grid max-w-5xl items-start gap-10 px-4 pt-2 pb-6 sm:gap-12 sm:px-6 sm:pt-3 sm:pb-8 lg:grid-cols-2 lg:gap-16">
+      <div>
         <p class="font-ui mb-5 text-sm font-semibold tracking-[0.22em] text-accent uppercase sm:mb-6 sm:tracking-[0.28em]">
           {copy.eyebrow}
         </p>
@@ -42,7 +39,7 @@ const titleTagline = copy.headline.replace(/[。.]$/, '');
         </div>
       </div>
 
-      <div class="border-t border-ink/10 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+      <div class="border-t border-ink/10 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12 xl:pl-16">
         <p class="font-ui mb-4 text-sm font-semibold tracking-[0.24em] text-accent uppercase">
           {copy.affirmation.eyebrow}
         </p>
@@ -60,26 +57,6 @@ const titleTagline = copy.headline.replace(/[。.]$/, '');
         <p class="mt-6 text-base leading-relaxed text-mist sm:mt-8">
           {copy.affirmation.note}
         </p>
-      </div>
-
-      <div class="border-t border-ink/10 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-        <p class="font-ui mb-4 text-sm font-semibold tracking-[0.24em] text-accent uppercase">
-          {nav.history}
-        </p>
-        <h2 class="font-display text-2xl leading-snug text-ink sm:text-3xl" lang="en">
-          {history.exhibit}
-        </h2>
-        <p class="mt-6 text-base leading-relaxed text-ink-soft sm:mt-8 sm:text-lg">
-          {history.indexLead}
-        </p>
-        <div class="font-ui mt-8 sm:mt-10">
-          <a
-            href={historyHref('', locale)}
-            class="inline-flex min-h-12 items-center justify-center border border-ink/20 bg-paper/40 px-6 py-3.5 text-base font-medium tracking-wide text-ink transition hover:border-gold/50 hover:bg-paper"
-          >
-            {history.contents}
-          </a>
-        </div>
       </div>
     </div>
   </section>
