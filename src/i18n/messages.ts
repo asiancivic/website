@@ -20,6 +20,7 @@ export type Messages = {
     principles: string;
     philosophy: string;
     participate: string;
+    history: string;
     skip: string;
     language: string;
     enlargeText: string;

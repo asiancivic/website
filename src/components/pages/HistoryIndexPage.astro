@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/config';
+import {
+  historyHref,
+  historyLocales,
+  historyPages,
+  historyUi,
+  resolveHistoryLocale,
+} from '../../i18n/history';
+import { localizePath } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const historyLocale = resolveHistoryLocale(locale);
+const ui = historyUi(historyLocale);
+const pages = historyPages(historyLocale);
+---
+<BaseLayout
+  title={`${ui.section} · ${ui.exhibit}`}
+  description={ui.indexLead}
+  locale={historyLocale}
+  languageLocales={historyLocales}
+>
+  <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 md:px-20">
+    <p class="font-ui mb-3 text-sm font-semibold tracking-[0.24em] text-accent uppercase">
+      {ui.section}
+    </p>
+    <p lang="en" class="font-brand text-sm font-semibold tracking-[0.18em] text-ink uppercase sm:text-base">
+      {ui.exhibit}
+    </p>
+    <h1 class="font-display mt-4 text-3xl leading-snug text-ink sm:text-5xl">
+      {ui.indexTitle}
+    </h1>
+    <p class="mt-6 text-lg leading-relaxed text-ink-soft sm:text-xl">
+      {ui.indexLead}
+    </p>
+    <p class="mt-4 text-base leading-relaxed text-mist">
+      {ui.indexNote}
+    </p>
+    <p class="font-ui mt-6 text-base">
+      <a class="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={localizePath('/', historyLocale)}>
+        {ui.backHome}
+      </a>
+    </p>
+
+    <ol class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+      {pages.map((page, i) => (
+        <li>
+          <a
+            href={historyHref(page.slug, historyLocale)}
+            class="block py-4 transition hover:bg-paper-deep/40 sm:py-5"
+          >
+            <span class="font-ui text-sm font-semibold tracking-[0.18em] text-accent uppercase">
+              {i + 1}. {page.eyebrow}
+            </span>
+            <span class="mt-1 block font-display text-xl leading-snug text-ink sm:text-2xl">
+              {page.title}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>

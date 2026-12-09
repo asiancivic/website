@@ -1,23 +1,18 @@
 # Asian American Stories · `/history/asianamerican`
 
-Paginated reading pages about Asian American history centered on New York.
+Paginated History exhibit on the Asian Civic site.
 
-## Public URL
+## URLs
 
-`https://asiancivic.org/history/asianamerican/`
+| Locale | Path |
+| --- | --- |
+| English | `/history/asianamerican/` |
+| 简体中文 | `/zh-hans/history/asianamerican/` |
+| 正體中文 | `/zh-hant/history/asianamerican/` |
 
 ## Layout
 
-- Plain system fonts, black text on white
-- One section per page with previous / next links
-- No interactive map, labs, forms, or message board
-
-## Source layout
-
-| Path | Purpose |
-| --- | --- |
-| `src/pages/history/asianamerican/` | Astro routes and pagination |
-| `src/content/history-asianamerican/` | Chapter markdown bodies |
-| `public/history/asianamerican/assets/` | Still images used in chapters |
-| `features/` | Short notes on what each reading section covers |
-| `HANDOVER.md` | Limits and provenance notes from the original pack |
+- Uses the main site layout, fonts, and colors
+- Section label **History** with exhibit name **Asian American**
+- Full-height Prev / Next controls on page sides (stacked buttons on small screens)
+- Content bodies: `src/content/history-asianamerican/{en,zh-hans,zh-hant}/`

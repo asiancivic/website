@@ -6,6 +6,7 @@ nav:
   manifesto: "घोषणा"
   principles: "सिद्धान्ताः"
   philosophy: "दर्शनम्"
+  history: "इतिहासः"
   participate: "सहभागः"
   skip: "विषयं प्रति"
   language: "भाषा"

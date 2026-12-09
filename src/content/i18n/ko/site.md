@@ -6,6 +6,7 @@ nav:
   manifesto: "선언"
   principles: "원칙"
   philosophy: "사상"
+  history: "역사"
   participate: "참여"
   skip: "본문으로 건너뛰기"
   language: "언어"

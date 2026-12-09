@@ -6,6 +6,7 @@ nav:
   manifesto: "བསྒྲགས་གཏམ"
   principles: "རྩ་དོན"
   philosophy: "ལྟ་བ"
+  history: "ལོ་རྒྱུས།"
   participate: "ཞུགས་པ"
   skip: "གཙོ་དོན་ལ་མཆོང་།"
   language: "སྐད་ཡིག"
