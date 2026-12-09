@@ -4,37 +4,110 @@ import { localizePath } from '../i18n/utils';
 
 interface Props {
   locale: Locale;
+  label: string;
+  placement?: 'below' | 'above';
 }
 
-const { locale } = Astro.props;
+const { locale, label, placement = 'below' } = Astro.props;
 const path = Astro.url.pathname;
+const menuId = `lang-menu-${placement}`;
 ---
-<div class="font-ui relative text-base text-ink-soft" data-lang-switcher>
-  <span class="sr-only">{localeLabels[locale]}</span>
-  <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+<div class="font-ui relative z-20 text-base text-ink-soft" data-lang-switcher data-locale-cookie={localeCookie}>
+  <button
+    type="button"
+    class="group inline-flex min-h-11 max-w-full items-center gap-1.5 px-2 text-ink hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls={menuId}
+    aria-label={label}
+    data-lang-toggle
+  >
+    <span lang={htmlLang[locale]}>{localeLabels[locale]}</span>
+    <svg
+      viewBox="0 0 20 20"
+      class="size-4 shrink-0 transition-transform group-data-[open]:rotate-180"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 7.5 10 12.5 15 7.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+  <div
+    id={menuId}
+    data-lang-menu
+    hidden
+    class:list={[
+      'absolute right-0 z-30 max-h-[70vh] min-w-44 overflow-auto rounded-md border border-ink/15 bg-paper py-1 shadow-lg',
+      placement === 'above' ? 'bottom-full mb-1' : 'top-full mt-1',
+    ]}
+  >
     {locales.map((l) => (
       <a
         href={localizePath(path, l)}
         data-locale={l}
         class:list={[
-          'inline-flex min-h-11 items-center px-2 tracking-wide hover:text-ink',
-          l === locale ? 'font-semibold text-ink' : '',
+          'flex min-h-11 items-center px-3 whitespace-nowrap hover:bg-paper-deep hover:text-ink',
+          l === locale ? 'bg-paper-deep font-semibold text-ink' : '',
         ]}
         hreflang={htmlLang[l]}
         lang={htmlLang[l]}
-        aria-current={l === locale ? 'page' : undefined}
+        aria-current={l === locale ? 'true' : undefined}
       >
         {localeLabels[l]}
       </a>
     ))}
   </div>
 </div>
-<script define:vars={{ localeCookie }}>
-  document.querySelectorAll('[data-lang-switcher] a[data-locale]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const locale = el.getAttribute('data-locale');
-      if (!locale) return;
-      document.cookie = `${localeCookie}=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+<script>
+  function setOpen(root, open) {
+    const menu = root.querySelector('[data-lang-menu]');
+    const btn = root.querySelector('[data-lang-toggle]');
+    if (!(menu instanceof HTMLElement) || !(btn instanceof HTMLButtonElement)) return;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) btn.setAttribute('data-open', '');
+    else btn.removeAttribute('data-open');
+  }
+
+  document.querySelectorAll('[data-lang-switcher]').forEach((root) => {
+    const btn = root.querySelector('[data-lang-toggle]');
+    btn?.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('[data-lang-switcher]').forEach((other) => setOpen(other, false));
+      setOpen(root, !open);
     });
+
+    root.querySelectorAll('a[data-locale]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const locale = el.getAttribute('data-locale');
+        const cookieName = root.getAttribute('data-locale-cookie');
+        if (!locale || !cookieName) return;
+        document.cookie = `${cookieName}=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+      });
+    });
+
+    root.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (!(next instanceof Node) || !root.contains(next)) setOpen(root, false);
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    document.querySelectorAll('[data-lang-switcher]').forEach((root) => {
+      if (!root.contains(target)) setOpen(root, false);
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('[data-lang-switcher]').forEach((root) => setOpen(root, false));
   });
 </script>

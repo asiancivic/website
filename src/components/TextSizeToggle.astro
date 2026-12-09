@@ -6,7 +6,7 @@ interface Props {
 const { enlargeLabel } = Astro.props;
 const switchId = 'ac-text-size-switch';
 ---
-<div class="font-ui inline-flex min-h-11 items-center gap-2 text-base text-ink-soft">
+<div class="font-ui inline-flex min-h-11 shrink-0 items-center gap-2 text-base whitespace-nowrap text-ink-soft">
   <label for={switchId} class="cursor-pointer select-none hover:text-ink">
     {enlargeLabel}
   </label>

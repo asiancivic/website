@@ -1,4 +1,4 @@
-const LOCALES = ['en', 'ja', 'ko', 'th', 'vi', 'zh-hans', 'zh-hant'];
+const LOCALES = ['en', 'ja', 'ko', 'th', 'vi', 'zh-hans', 'zh-hant', 'bo', 'sa'];
 const LEGACY_LOCALES = { zh: 'zh-hans', tw: 'zh-hant' };
 const DEFAULT_LOCALE = 'en';
 const COOKIE = 'ac_locale';
